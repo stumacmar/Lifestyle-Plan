@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compass — a private, local-first lifestyle planner. Assess your life balance, set goals for every area, and build weekly habits that move the needle." />
+  <meta name="color-scheme" content="light dark" />
+  <title>Compass · Lifestyle Plan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M15.5 8.5 13.2 13.2 8.5 15.5l2.3-4.7z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Compass</span>
+    </div>
+
+    <nav class="main-nav" aria-label="Main">
+      <button type="button" class="nav-btn" data-view="dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z" fill="currentColor"/></svg>
+        <span>Today</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="balance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m0 2a8 8 0 0 1 8 8h-8V4Z" fill="currentColor"/></svg>
+        <span>Balance</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="goals">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4zm0 4a2 2 0 1 0 2 2 2 2 0 0 0-2-2z" fill="currentColor"/></svg>
+        <span>Goals</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="habits">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="currentColor"/></svg>
+        <span>Habits</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle colour theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0-5h0l1 3h-2zm0 20 1-3h-2zM2 12l3-1v2zm17 0 3-1v2zM4.9 4.9l2.8 1.4-1.4 1.4zm12.7 12.7 1.5 2.5-2.9-1zm1.5-12.7-1.4 2.8-1.4-1.4zM6.3 17.6l-1.4 2.9 2.9-1.5z" fill="currentColor"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.7 2a9.7 9.7 0 1 0 9.3 12.4A8 8 0 0 1 12.7 2z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="settings-btn" class="icon-btn" aria-label="Settings, data export and import" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4zm9.4 5.1a7.8 7.8 0 0 0 0-2.2l2.1-1.6-2-3.5-2.5 1a7.9 7.9 0 0 0-1.9-1.1L16.7 3h-4l-.4 2.7a7.9 7.9 0 0 0-1.9 1.1l-2.5-1-2 3.5 2.1 1.6a7.8 7.8 0 0 0 0 2.2L5.9 14.7l2 3.5 2.5-1a7.9 7.9 0 0 0 1.9 1.1l.4 2.7h4l.4-2.7a7.9 7.9 0 0 0 1.9-1.1l2.5 1 2-3.5z" fill="currentColor" transform="translate(-2.7 -1)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ====================== DASHBOARD ====================== -->
+    <section id="view-dashboard" class="view" aria-labelledby="dash-title">
+      <header class="view-head">
+        <div>
+          <h1 id="dash-title" class="greeting">Hello</h1>
+          <p class="subhead" id="dash-date"></p>
+        </div>
+      </header>
+      <div class="dash-grid">
+        <article class="card span-2" id="dash-today-card">
+          <div class="card-head">
+            <h2>Today’s habits</h2>
+            <span class="pill" id="dash-today-count"></span>
+          </div>
+          <ul class="today-list" id="dash-today-list"></ul>
+        </article>
+
+        <article class="card" id="dash-balance-card">
+          <div class="card-head">
+            <h2>Life balance</h2>
+            <span class="pill" id="dash-balance-avg"></span>
+          </div>
+          <div class="mini-wheel-wrap">
+            <svg id="dash-wheel" viewBox="0 0 320 320" role="img" aria-label="Life balance wheel summary"></svg>
+          </div>
+          <p class="hint" id="dash-balance-hint"></p>
+        </article>
+
+        <article class="card" id="dash-goals-card">
+          <div class="card-head">
+            <h2>Goals in motion</h2>
+            <button type="button" class="text-btn" data-view-link="goals">View all</button>
+          </div>
+          <ul class="goal-mini-list" id="dash-goal-list"></ul>
+        </article>
+
+        <article class="card span-2" id="dash-week-card">
+          <div class="card-head">
+            <h2>This week</h2>
+            <button type="button" class="text-btn" data-view-link="habits">Open planner</button>
+          </div>
+          <div class="week-stats" id="dash-week-stats"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================== BALANCE ====================== -->
+    <section id="view-balance" class="view" hidden aria-labelledby="balance-title">
+      <header class="view-head">
+        <div>
+          <h1 id="balance-title">Wheel of life</h1>
+          <p class="subhead">How satisfied are you with each area right now? Rate honestly — it’s about contentment, not achievement.</p>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="btn ghost" id="edit-areas-btn">Rename areas</button>
+          <button type="button" class="btn primary" id="save-snapshot-btn">Save snapshot</button>
+        </div>
+      </header>
+
+      <div class="balance-layout">
+        <div class="card wheel-card">
+          <svg id="balance-wheel" viewBox="0 0 320 320" aria-label="Interactive life balance wheel. Use the sliders to adjust each area."></svg>
+          <p class="hint center" id="wheel-hint">Tap a segment to set its score, or use the sliders.</p>
+        </div>
+        <div class="card">
+          <h2 class="visually-hidden">Area scores</h2>
+          <div class="slider-stack" id="area-sliders"></div>
+        </div>
+      </div>
+
+      <section class="card history-card" aria-labelledby="history-title">
+        <div class="card-head">
+          <h2 id="history-title">Snapshots</h2>
+          <p class="hint">Save a snapshot every few weeks, then compare how your balance shifts over time.</p>
+        </div>
+        <ul class="snapshot-list" id="snapshot-list"></ul>
+      </section>
+    </section>
+
+    <!-- ====================== GOALS ====================== -->
+    <section id="view-goals" class="view" hidden aria-labelledby="goals-title">
+      <header class="view-head">
+        <div>
+          <h1 id="goals-title">Goals</h1>
+          <p class="subhead">One meaningful goal per life area beats ten vague resolutions.</p>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="btn primary" id="add-goal-btn">+ New goal</button>
+        </div>
+      </header>
+      <div class="chip-row" id="goal-filters" role="group" aria-label="Filter goals by life area"></div>
+      <div class="goal-grid" id="goal-list"></div>
+      <details class="done-goals" id="done-goals-wrap" hidden>
+        <summary id="done-goals-summary">Completed goals</summary>
+        <div class="goal-grid" id="done-goal-list"></div>
+      </details>
+    </section>
+
+    <!-- ====================== HABITS ====================== -->
+    <section id="view-habits" class="view" hidden aria-labelledby="habits-title">
+      <header class="view-head">
+        <div>
+          <h1 id="habits-title">Weekly habits</h1>
+          <p class="subhead">Small actions, repeated. Tap a day to check it off.</p>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="btn primary" id="add-habit-btn">+ New habit</button>
+        </div>
+      </header>
+
+      <div class="week-nav">
+        <button type="button" class="icon-btn" id="week-prev" aria-label="Previous week">‹</button>
+        <button type="button" class="text-btn" id="week-today">This week</button>
+        <span class="week-range" id="week-range" aria-live="polite"></span>
+        <button type="button" class="icon-btn" id="week-next" aria-label="Next week">›</button>
+      </div>
+
+      <div class="card table-card">
+        <table class="habit-table" id="habit-table">
+          <caption class="visually-hidden">Habit completion grid for the selected week</caption>
+          <thead><tr id="habit-table-head"></tr></thead>
+          <tbody id="habit-table-body"></tbody>
+        </table>
+        <div id="habits-empty" class="empty-state" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================== DIALOGS ====================== -->
+  <dialog id="onboard-dialog" class="dialog onboard" aria-labelledby="onboard-title">
+    <div class="onboard-art" aria-hidden="true">🧭</div>
+    <h2 id="onboard-title">Welcome to Compass</h2>
+    <p>Compass is a private lifestyle planner that lives entirely in your browser — nothing is sent anywhere. Rate your life balance, set goals for the areas that need attention, and build the weekly habits that get you there.</p>
+    <div class="dialog-actions stacked">
+      <button type="button" class="btn primary" id="onboard-sample">Explore with sample data</button>
+      <button type="button" class="btn ghost" id="onboard-fresh">Start from scratch</button>
+    </div>
+  </dialog>
+
+  <dialog id="goal-dialog" class="dialog" aria-labelledby="goal-dialog-title">
+    <form method="dialog" id="goal-form" novalidate>
+      <h2 id="goal-dialog-title">New goal</h2>
+      <div class="field">
+        <label for="goal-title-input">What do you want to achieve?</label>
+        <input id="goal-title-input" name="title" type="text" required maxlength="120" placeholder="e.g. Run a half marathon" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="goal-area-input">Life area</label>
+        <select id="goal-area-input" name="areaId"></select>
+      </div>
+      <div class="field">
+        <label for="goal-why-input">Why does it matter? <span class="optional">(optional)</span></label>
+        <textarea id="goal-why-input" name="why" rows="2" maxlength="280" placeholder="Your future self will thank you for writing this down."></textarea>
+      </div>
+      <div class="field">
+        <label for="goal-date-input">Target date <span class="optional">(optional)</span></label>
+        <input id="goal-date-input" name="target" type="date" />
+      </div>
+      <p class="form-error" id="goal-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="goal-save-btn">Save goal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="habit-dialog" class="dialog" aria-labelledby="habit-dialog-title">
+    <form method="dialog" id="habit-form" novalidate>
+      <h2 id="habit-dialog-title">New habit</h2>
+      <div class="field">
+        <label for="habit-name-input">Habit</label>
+        <input id="habit-name-input" name="name" type="text" required maxlength="80" placeholder="e.g. 20-minute walk" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="habit-area-input">Life area</label>
+        <select id="habit-area-input" name="areaId"></select>
+      </div>
+      <div class="field">
+        <label for="habit-target-input">How many days per week?</label>
+        <div class="range-row">
+          <input id="habit-target-input" name="target" type="range" class="fancy" min="1" max="7" value="7" step="1" />
+          <output id="habit-target-output" for="habit-target-input">7×</output>
+        </div>
+      </div>
+      <p class="form-error" id="habit-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger ghost" id="habit-delete-btn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary" id="habit-save-btn">Save habit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="areas-dialog" class="dialog" aria-labelledby="areas-dialog-title">
+    <form method="dialog" id="areas-form">
+      <h2 id="areas-dialog-title">Rename life areas</h2>
+      <p class="hint">Make the wheel yours — rename any area so it speaks your language (e.g. “Faith” instead of “Purpose”).</p>
+      <div id="areas-fields"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save names</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-dialog-title">
+    <h2 id="settings-dialog-title">Settings &amp; data</h2>
+    <div class="field">
+      <label for="theme-select">Theme</label>
+      <select id="theme-select">
+        <option value="auto">Match system</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+    <div class="settings-group">
+      <h3>Your data</h3>
+      <p class="hint">Everything is stored locally in this browser. Export a backup before clearing your browser data or switching devices.</p>
+      <div class="settings-actions">
+        <button type="button" class="btn ghost" id="export-btn">Export JSON</button>
+        <button type="button" class="btn ghost" id="import-btn">Import JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+      </div>
+    </div>
+    <div class="settings-group danger-zone">
+      <h3>Danger zone</h3>
+      <div class="settings-actions">
+        <button type="button" class="btn ghost" id="sample-btn">Load sample data</button>
+        <button type="button" class="btn danger ghost" id="reset-btn">Erase everything</button>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="button" class="btn danger" id="confirm-yes">Confirm</button>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
